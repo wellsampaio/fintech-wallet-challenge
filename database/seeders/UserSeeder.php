@@ -18,8 +18,8 @@ class UserSeeder extends Seeder
     {
         // 👤 Remetente
         $sender = User::create([
-            'name' => 'Usuário Remetente',
-            'email' => 'remetente@teste.com',
+            'name' => 'Usuário 1',
+            'email' => 'usuario1@teste.com',
             'password' => Hash::make('123456')
         ]);
 
@@ -30,8 +30,8 @@ class UserSeeder extends Seeder
 
         // 👤 Destinatário
         $receiver = User::create([
-            'name' => 'Usuário Destinatário',
-            'email' => 'destinatario@teste.com',
+            'name' => 'usuario2',
+            'email' => 'usuario2@teste.com',
             'password' => Hash::make('123456')
         ]);
 

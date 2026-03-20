@@ -19,6 +19,7 @@
         "bootstrap": "^5.3.8",
         "sweetalert2": "^11.26.24",
         "tabulator-tables": "^6.4.0",
-        "vue": "^3.5.30"
+        "vue": "^3.5.30",
+        "vue-router": "^5.0.4"
     }
 }
