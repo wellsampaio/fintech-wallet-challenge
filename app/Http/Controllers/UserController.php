@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -13,6 +14,25 @@ class UserController extends Controller
             'id' => $request->user()->id,
             'name' => $request->user()->name,
             'email' => $request->user()->email,
+        ]);
+    }
+
+    public function dashboard(): \Illuminate\Http\JsonResponse
+    {
+        $user = auth()->user();
+
+        $wallet = $user->wallet;
+
+        $transactions = Transaction::with('receiver')
+        ->where('sender_id', $user->id)
+        ->where('type', 'debit')
+        ->latest()
+        ->take(5)
+        ->get();
+
+        return response()->json([
+            'balance' => $wallet->balance,
+            'transactions' => $transactions
         ]);
     }
 }

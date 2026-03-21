@@ -4,14 +4,28 @@ export async function login(data) {
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify(data)
+    body: JSON.stringify({
+      email: data.email,
+      password: data.password
+    })
   })
 
   const result = await response.json()
 
   if (!response.ok) {
-    throw new Error(result.error || 'Erro ao logar')
+    throw new Error(result.error || 'Credenciais inválidas')
   }
 
+  localStorage.setItem('token', result.token)
+
   return result
+}
+
+export function logout() {
+  localStorage.removeItem('token')
+  window.location.href = '/login'
+}
+
+export function isAuthenticated() {
+  return !!localStorage.getItem('token')
 }

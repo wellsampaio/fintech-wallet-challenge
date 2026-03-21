@@ -12,4 +12,9 @@ class Transaction extends Model
         'amount',
         'type'
     ];
+
+    public function receiver()
+    {
+        return $this->belongsTo(User::class, 'receiver_id');
+    }
 }

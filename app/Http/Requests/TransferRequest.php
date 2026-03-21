@@ -12,7 +12,7 @@ class TransferRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,8 +23,17 @@ class TransferRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required|email|exists:users,email',
+            'email' => ['required', 'email', 'exists:users,email'],
             'amount' => 'required|numeric|min:0.01'
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'email.exists' => 'O destinatário não foi encontrado.',
+            'email.required' => 'O e-mail é obrigatório.',
+            'amount.min' => 'O valor deve ser maior que zero.'
         ];
     }
 }

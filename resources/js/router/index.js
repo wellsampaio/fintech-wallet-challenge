@@ -9,8 +9,8 @@ const routes = [
   },
   {
     path: '/',
-    name: 'home',
-    component: () => import('../App.vue'), // depois você troca por Dashboard
+    name: 'dashboard',
+    component: () => import('../pages/Dashboard.vue'),
     meta: { requiresAuth: true }
   }
 ]
@@ -20,12 +20,15 @@ const router = createRouter({
   routes
 })
 
-// 🔐 proteção de rota
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
 
   if (to.meta.requiresAuth && !token) {
     return next('/login')
+  }
+
+  if (to.path === '/login' && token) {
+    return next('/')
   }
 
   next()

@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/transfer', [TransferController::class, 'transfer']);
     Route::get('/user', [UserController::class, 'me']);
+    Route::get('/dashboard', [UserController::class, 'dashboard']);
+
+    Route::post('/transfer', [TransferController::class, 'transfer']);
 });
