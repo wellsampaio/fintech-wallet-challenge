@@ -17,6 +17,13 @@ class UserController extends Controller
         ]);
     }
 
+    public function logout(Request $request): JsonResponse
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json(['message' => 'Logout realizado com sucesso']);
+    }
+
     public function dashboard(): \Illuminate\Http\JsonResponse
     {
         $user = auth()->user();

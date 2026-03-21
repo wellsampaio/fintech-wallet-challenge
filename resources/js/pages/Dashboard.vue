@@ -1,5 +1,10 @@
 <template>
+  
+
   <div class="container mt-5">
+    <button class="btn btn-danger mb-3 ms-2" @click="handleLogout">
+    Sair
+  </button>
     <h2>Dashboard</h2>
 
     <div class="card p-3 mb-4">
@@ -38,6 +43,11 @@ import { getDashboard } from '../services/walletService'
 import TransferModal from '../components/TransferModal.vue'
 import TransactionHistoryModal from '../components/TransactionHistoryModal.vue'
 import { Modal } from 'bootstrap'
+import { logout } from '../services/authService'
+
+async function handleLogout() {
+  await logout()
+}
 
 const transferModalRef = ref(null)
 

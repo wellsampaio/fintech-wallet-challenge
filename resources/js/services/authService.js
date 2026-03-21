@@ -1,3 +1,5 @@
+import { authFetch } from './api'
+
 export async function login(data) {
   const response = await fetch('/api/login', {
     method: 'POST',
@@ -21,9 +23,13 @@ export async function login(data) {
   return result
 }
 
-export function logout() {
-  localStorage.removeItem('token')
-  window.location.href = '/login'
+export async function logout() {
+  try {
+    await authFetch('/logout', { method: 'POST' })
+  } finally {
+    localStorage.removeItem('token')
+    window.location.href = '/login'
+  }
 }
 
 export function isAuthenticated() {
