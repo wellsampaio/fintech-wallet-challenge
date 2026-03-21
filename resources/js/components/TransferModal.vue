@@ -1,5 +1,5 @@
 <template>
-  <div class="modal fade" id="transferModal" tabindex="-1">
+  <div class="modal fade" id="transferModal" tabindex="-1" ref="modalRef">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
@@ -33,12 +33,14 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, onMounted } from 'vue'
 import { transfer } from '../services/walletService'
 import Swal from 'sweetalert2'
 import { Modal } from 'bootstrap'
 
 const emit = defineEmits(['success'])
+const modalRef = ref(null)
+let modalInstance = null
 
 const form = reactive({
   email: '',
@@ -47,18 +49,20 @@ const form = reactive({
 
 const loading = ref(false)
 
-function waitForModalClose(modalEl) {
-  return new Promise((resolve) => {
-    modalEl.addEventListener('hidden.bs.modal', resolve, { once: true })
+onMounted(() => {
+  modalInstance = new Modal(modalRef.value, {
+    backdrop: 'static', // evita fechar clicando fora durante o processo
+    keyboard: false
   })
-}
 
-function cleanupBackdrop() {
-  document.querySelectorAll('.modal-backdrop').forEach(el => el.remove())
-  document.body.classList.remove('modal-open')
-  document.body.style.removeProperty('overflow')
-  document.body.style.removeProperty('padding-right')
-}
+  // garante limpeza completa quando o modal fechar
+  modalRef.value.addEventListener('hidden.bs.modal', () => {
+    document.body.classList.remove('modal-open')
+    document.body.style.removeProperty('overflow')
+    document.body.style.removeProperty('padding-right')
+    document.querySelectorAll('.modal-backdrop').forEach(el => el.remove())
+  })
+})
 
 async function submit() {
   loading.value = true
@@ -66,12 +70,15 @@ async function submit() {
   try {
     await transfer(form)
 
-    const modalEl = document.getElementById('transferModal')
-    const modal = Modal.getOrCreateInstance(modalEl)
+    // fecha o modal e aguarda o evento hidden
+    await new Promise((resolve) => {
+      modalRef.value.addEventListener('hidden.bs.modal', resolve, { once: true })
+      modalInstance.hide()
+    })
 
-    modal.hide()
-    await waitForModalClose(modalEl)
-    cleanupBackdrop()
+    form.email = ''
+    form.amount = ''
+    emit('success')
 
     await Swal.fire({
       icon: 'success',
@@ -80,25 +87,17 @@ async function submit() {
       confirmButtonColor: '#198754'
     })
 
-    cleanupBackdrop()
-
-    form.email = ''
-    form.amount = ''
-    emit('success')
-
   } catch (err) {
-    const modalEl = document.getElementById('transferModal')
-    Modal.getOrCreateInstance(modalEl).hide()
-    await waitForModalClose(modalEl)
-    cleanupBackdrop()
+    await new Promise((resolve) => {
+      modalRef.value.addEventListener('hidden.bs.modal', resolve, { once: true })
+      modalInstance.hide()
+    })
 
     await Swal.fire({
       icon: 'error',
       title: 'Erro',
       text: err.message || 'Erro ao transferir'
     })
-
-    cleanupBackdrop()
 
   } finally {
     loading.value = false

@@ -6,9 +6,16 @@
       <h4>Saldo: R$ {{ balance }}</h4>
     </div>
 
-    <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#transferModal">
+    <button class="btn btn-success mb-3" @click="openTransfer">
       Transferir
     </button>
+
+    <button 
+      class="btn btn-secondary mb-3 ms-2"
+      @click="openHistory">
+      Histórico
+    </button>
+    <TransactionHistoryModal />
 
     <div class="card p-3">
       <h5>Últimas transações</h5>
@@ -29,14 +36,35 @@
 import { ref, onMounted } from 'vue'
 import { getDashboard } from '../services/walletService'
 import TransferModal from '../components/TransferModal.vue'
+import TransactionHistoryModal from '../components/TransactionHistoryModal.vue'
+import { Modal } from 'bootstrap'
+
+const transferModalRef = ref(null)
+
+function openTransfer() {
+  const el = document.getElementById('transferModal')
+  Modal.getOrCreateInstance(el).show()
+}
+
 
 const balance = ref(0)
 const transactions = ref([])
+
+const historyModal = ref(null)
 
 async function loadData() {
   const data = await getDashboard()
   balance.value = data.balance
   transactions.value = data.transactions
+}
+
+function openHistory() {
+  if (!historyModal.value) {
+    const el = document.getElementById('historyModal')
+    historyModal.value = new Modal(el)
+  }
+
+  historyModal.value.show()
 }
 
 onMounted(loadData)

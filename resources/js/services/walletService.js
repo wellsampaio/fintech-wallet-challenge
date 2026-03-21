@@ -17,3 +17,7 @@ export async function transfer(data) {
     })
   })
 }
+
+export async function getTransactions(params = '') {
+  return await authFetch(`/transactions${params}`)
+}

@@ -35,4 +35,14 @@ class UserController extends Controller
             'transactions' => $transactions
         ]);
     }
+
+    public function transactions(Request $request): JsonResponse
+    {
+        $user = auth()->user();
+
+        $transactions = app(\App\Repositories\TransactionRepository::class)
+            ->getUserTransactions($user->id, $request->all());
+
+        return response()->json($transactions);
+    }
 }

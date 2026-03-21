@@ -10,6 +10,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [UserController::class, 'me']);
     Route::get('/dashboard', [UserController::class, 'dashboard']);
+    Route::get('/transactions', [UserController::class, 'transactions']);
 
     Route::post('/transfer', [TransferController::class, 'transfer']);
 });
