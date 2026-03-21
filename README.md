@@ -140,10 +140,11 @@ http://localhost:5173
 ---
 
 ## Executar Testes
-
+```bash
 php artisan test --filter=TransferServiceTest
-php artisan test --filter=TransactionTest
 
+php artisan test --filter=TransactionTest
+```
 ## Deploy
 
 https://fintech-wallet-challenge-production.up.railway.app/
