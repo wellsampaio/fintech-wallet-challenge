@@ -51,11 +51,10 @@ const loading = ref(false)
 
 onMounted(() => {
   modalInstance = new Modal(modalRef.value, {
-    backdrop: 'static', // evita fechar clicando fora durante o processo
+    backdrop: 'static',
     keyboard: false
   })
 
-  // garante limpeza completa quando o modal fechar
   modalRef.value.addEventListener('hidden.bs.modal', () => {
     document.body.classList.remove('modal-open')
     document.body.style.removeProperty('overflow')
@@ -70,7 +69,6 @@ async function submit() {
   try {
     await transfer(form)
 
-    // fecha o modal e aguarda o evento hidden
     await new Promise((resolve) => {
       modalRef.value.addEventListener('hidden.bs.modal', resolve, { once: true })
       modalInstance.hide()
